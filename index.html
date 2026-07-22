@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roots N Remedies LLC</title>
+<meta name="description" content="Roots N Remedies LLC is a small, family-run company building tools that help neighbors take care of each other — including ProCierge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDE6D6;
+    --paper-deep: #E2D9C3;
+    --forest: #2B3B2F;
+    --forest-deep: #1B2620;
+    --gold: #B8863B;
+    --clay: #8B5E3C;
+    --ink: #2A2620;
+    --ink-soft: #5B564C;
+
+    --display: 'Fraunces', serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(43,59,47,0.15);
+  }
+  .header-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.01em;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .wordmark sup {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    font-weight: 500;
+    color: var(--clay);
+    letter-spacing: 0.08em;
+    margin-left: 6px;
+    vertical-align: super;
+  }
+  nav {
+    display: flex;
+    gap: 22px;
+    font-size: 0.9rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  nav a:hover { color: var(--forest); border-color: var(--gold); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 72px 0 56px;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rise 0.6s ease forwards 0.1s;
+  }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero { animation: none; opacity: 1; transform: none; }
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    line-height: 1.12;
+    color: var(--forest-deep);
+    margin: 0 0 22px;
+    max-width: 14ch;
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  /* ---------- Root divider — the signature element ---------- */
+  .root-divider {
+    width: 100%;
+    height: 28px;
+    margin: 8px 0 8px;
+  }
+  .root-divider svg { display: block; width: 140px; height: 28px; }
+
+  /* ---------- Section shells ---------- */
+  section { padding: 44px 0; }
+  section + section { border-top: 1px solid rgba(43,59,47,0.12); }
+  h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: var(--forest-deep);
+    margin: 0 0 8px;
+  }
+  .section-intro {
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin: 0 0 32px;
+  }
+
+  /* ---------- Product packets ---------- */
+  .packets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 620px) {
+    .packets { grid-template-columns: 1fr; }
+  }
+  .packet {
+    position: relative;
+    background: var(--paper-deep);
+    border: 1px solid rgba(43,59,47,0.18);
+    border-radius: 4px;
+    padding: 26px 24px 24px;
+  }
+  .packet::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 22px; right: 22px;
+    height: 1px;
+    background-image: radial-gradient(circle, rgba(237,230,214,1) 2px, transparent 2.2px);
+    background-size: 14px 1px;
+    background-repeat: repeat-x;
+  }
+  .packet-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clay);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .packet h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--forest-deep);
+    margin: 0 0 8px;
+  }
+  .packet p {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin: 0 0 18px;
+  }
+  .packet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--forest);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 1px;
+  }
+  .packet.dormant { opacity: 0.72; }
+  .packet.dormant .packet-link {
+    color: var(--ink-soft);
+    border-color: rgba(139,94,60,0.4);
+    pointer-events: none;
+  }
+
+  /* ---------- Values strip ---------- */
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 620px) {
+    .values { grid-template-columns: 1fr; }
+  }
+  .value dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 6px;
+  }
+  .value dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    color: var(--forest-deep);
+    line-height: 1.35;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--forest-deep);
+    color: rgba(237,230,214,0.86);
+    padding: 48px 0 32px;
+    margin-top: 24px;
+  }
+  footer .wordmark { color: var(--paper); }
+  footer .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin: 28px 0 32px;
+  }
+  footer h4 {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 12px;
+  }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: 8px; }
+  footer a { text-decoration: none; color: rgba(237,230,214,0.86); font-size: 0.92rem; }
+  footer a:hover { color: var(--gold); }
+  .fine-print {
+    border-top: 1px solid rgba(237,230,214,0.15);
+    padding-top: 20px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: rgba(237,230,214,0.55);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a href="#" class="wordmark">Roots N Remedies<sup>LLC</sup></a>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Est. Louisiana — family-run</p>
+    <h1>Tools for taking care of the people nearby.</h1>
+    <div class="root-divider" aria-hidden="true">
+      <svg viewBox="0 0 140 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 4c20 0 20 8 40 8s20-8 40-8 20 8 40 8 20-8 16-8" stroke="#B8863B" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="42" cy="12" r="2" fill="#8B5E3C"/>
+        <circle cx="82" cy="12" r="2" fill="#8B5E3C"/>
+      </svg>
+    </div>
+    <p class="lede">Roots N Remedies LLC is a small, family-run company. We build software the same way you'd want a neighbor to look out for your kids or your street — carefully, and with your family's safety treated as the whole point, not an afterthought.</p>
+  </section>
+
+  <section id="products">
+    <h2>What we're building</h2>
+    <p class="section-intro">ProCierge, and more on the way.</p>
+    <div class="packets">
+      <article class="packet">
+        <span class="packet-label">Live</span>
+        <h3>ProCierge</h3>
+        <p>A verified, safety-first app for neighbors — local businesses, events, family tools, and a community built on real, accountable people rather than anonymous strangers.</p>
+        <a class="packet-link" href="https://procierge.app" target="_blank" rel="noopener">Visit ProCierge →</a>
+      </article>
+      <article class="packet dormant">
+        <span class="packet-label">In the works</span>
+        <h3>Future Apps</h3>
+        <p>We're building more tools in the same spirit as ProCierge. Details coming soon.</p>
+        <a class="packet-link" href="#">Coming soon</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>How we work</h2>
+    <p class="section-intro">A few things we hold ourselves to, across everything we build.</p>
+    <dl class="values">
+      <div class="value">
+        <dt>Family-first design</dt>
+        <dd>If it isn't safe for a kid, it isn't done.</dd>
+      </div>
+      <div class="value">
+        <dt>Real accountability</dt>
+        <dd>Verified people, not anonymous accounts.</dd>
+      </div>
+      <div class="value">
+        <dt>Plain answers</dt>
+        <dd>About what we collect, and why.</dd>
+      </div>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="wordmark">Roots N Remedies<sup>LLC</sup></a>
+    <div class="foot-grid">
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="https://procierge.app" target="_blank" rel="noopener">ProCierge</a></li>
+          <li><a href="#">Future Apps (soon)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy — This Site</a></li>
+          <li><a href="procierge-privacy-policy.html">Privacy Policy — ProCierge</a></li>
+          <li><a href="terms.html">Terms &amp; Refunds</a></li>
+        </ul>
+      </div>
+      <div id="contact">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@roots-n-remedies.com">contact@roots-n-remedies.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine-print">
+      <span>© 2026 Roots N Remedies LLC</span>
+      <span>Louisiana, USA</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
